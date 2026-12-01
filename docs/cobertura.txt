@@ -1,0 +1,81 @@
+﻿Evidencia de cobertura de testes - Fila3D
+Data: 2026-12-01 (gerado em clone limpo da main, commit 2d2fbe5)
+Comando: npx jest --runInBand --coverage --collectCoverageFrom="src/**/*.js"
+Resultado dos testes: 16 suites passaram, 152 testes passaram, 0 falharam
+Cobertura total (todos os arquivos de src/): Statements 85% | Branches 86.09% | Functions 88.97% | Lines 85.28%
+Minimo exigido: 40% -> ATENDIDO
+Obs.: sem --collectCoverageFrom o Jest mede so os arquivos carregados pelos testes: 90.29 / 87.97 / 90.4 / 90.75.
+Obs.: nao existe o script npm "test:coverage" no package.json; usar o comando acima ou npm test -- --coverage.
+
+Tabela do Jest:
+---------------------------------|---------|----------|---------|---------|-------------------
+File                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------------|---------|----------|---------|---------|-------------------
+All files                        |      85 |    86.09 |   88.97 |   85.28 |                   
+ src                             |   54.54 |        0 |   33.33 |   54.54 |                   
+  app.js                         |     100 |      100 |     100 |     100 |                   
+  container.js                   |     100 |      100 |     100 |     100 |                   
+  server.js                      |       0 |        0 |       0 |       0 | 1-23              
+  swagger.js                     |       0 |        0 |     100 |       0 | 1-171             
+  swaggerRoutes.js               |       0 |      100 |     100 |       0 | 4-18              
+ src/application/useCases        |   97.22 |    94.11 |     100 |   97.14 |                   
+  ClienteService.js              |   97.29 |     90.9 |     100 |   97.29 | 69                
+  MaterialService.js             |   94.87 |    92.85 |     100 |   94.44 | 65-66             
+  PedidoService.js               |     100 |      100 |     100 |     100 |                   
+ src/controllers                 |       0 |      100 |     100 |       0 |                   
+  ClienteController.js           |       0 |      100 |     100 |       0 | 1                 
+ src/database                    |     100 |      100 |     100 |     100 |                   
+  index.js                       |     100 |      100 |     100 |     100 |                   
+ src/domain/entities             |   98.73 |    92.18 |     100 |   98.73 |                   
+  Cliente.js                     |     100 |    96.42 |     100 |     100 | 11                
+  Material.js                    |   96.77 |    93.93 |     100 |   96.77 | 16                
+  Pedido.js                      |     100 |    33.33 |     100 |     100 | 5-6               
+  StatusPedido.js                |     100 |      100 |     100 |     100 |                   
+  TipoCliente.js                 |     100 |      100 |     100 |     100 |                   
+  TipoMaterial.js                |     100 |      100 |     100 |     100 |                   
+ src/domain/repositories         |   88.88 |      100 |   86.66 |   88.88 |                   
+  IClienteRepository.js          |     100 |      100 |     100 |     100 |                   
+  IMaterialRepository.js         |     100 |      100 |     100 |     100 |                   
+  IPedidoRepository.js           |   33.33 |      100 |       0 |   33.33 | 4-8               
+ src/domain/services             |     100 |      100 |     100 |     100 |                   
+  CalculadoraDePreco.js          |     100 |      100 |     100 |     100 |                   
+ src/domain/states               |   97.72 |      100 |   94.73 |   97.72 |                   
+  AprovadoState.js               |     100 |      100 |     100 |     100 |                   
+  CanceladoState.js              |     100 |      100 |     100 |     100 |                   
+  ConcluidoState.js              |     100 |      100 |     100 |     100 |                   
+  EntregueState.js               |     100 |      100 |     100 |     100 |                   
+  ImprimindoState.js             |     100 |      100 |     100 |     100 |                   
+  OrcamentoState.js              |     100 |      100 |     100 |     100 |                   
+  PedidoState.js                 |    87.5 |      100 |   85.71 |    87.5 | 4                 
+ src/domain/strategies           |     100 |      100 |     100 |     100 |                   
+  PrecoEmpresaStrategy.js        |     100 |      100 |     100 |     100 |                   
+  PrecoPessoaFisicaStrategy.js   |     100 |      100 |     100 |     100 |                   
+  PrecoStrategy.js               |     100 |      100 |     100 |     100 |                   
+ src/infrastructure/database     |     100 |      100 |     100 |     100 |                   
+  DatabaseConnection.js          |     100 |      100 |     100 |     100 |                   
+ src/infrastructure/repositories |   91.66 |    73.33 |     100 |   96.72 |                   
+  ClienteRepositoryPrisma.js     |   91.66 |       75 |     100 |     100 | 63-83             
+  MaterialRepositoryPrisma.js    |   91.66 |    71.42 |     100 |   93.54 | 49,52             
+ src/interfaces/controllers      |   41.17 |       75 |   35.71 |   41.17 |                   
+  ClienteController.js           |   27.58 |       50 |   16.66 |   27.58 | 4,16-59           
+  MaterialController.js          |   51.28 |      100 |      50 |   51.28 | 22-52,62,76-85    
+ src/interfaces/middlewares      |     100 |       60 |     100 |     100 |                   
+  validate.js                    |     100 |       60 |     100 |     100 | 3,10              
+ src/interfaces/routes           |     100 |      100 |     100 |     100 |                   
+  clienteRoutes.js               |     100 |      100 |     100 |     100 |                   
+  materialRoutes.js              |     100 |      100 |     100 |     100 |                   
+ src/interfaces/validators       |     100 |      100 |     100 |     100 |                   
+  clienteSchemas.js              |     100 |      100 |     100 |     100 |                   
+  materialSchemas.js             |     100 |      100 |     100 |     100 |                   
+ src/middlewares                 |   91.66 |      100 |     100 |    90.9 |                   
+  errorHandler.js                |     100 |      100 |     100 |     100 |                   
+  notFound.js                    |     100 |      100 |     100 |     100 |                   
+  validate.js                    |       0 |      100 |     100 |       0 | 1                 
+ src/routes                      |    87.5 |      100 |     100 |    87.5 |                   
+  clienteRoutes.js               |       0 |      100 |     100 |       0 | 1                 
+  index.js                       |     100 |      100 |     100 |     100 |                   
+ src/services                    |       0 |      100 |     100 |       0 |                   
+  ClienteService.js              |       0 |      100 |     100 |       0 | 1                 
+ src/utils                       |     100 |       25 |     100 |     100 |                   
+  errors.js                      |     100 |       25 |     100 |     100 | 2-11,25           
+---------------------------------|---------|----------|---------|---------|-------------------
