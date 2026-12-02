@@ -1,5 +1,10 @@
-﻿Data: 2026-12-02
+﻿Evidencia de cobertura de testes - Fila3D
+Data: 2026-12-02
+Comando: npm run test:coverage
+Resultado dos testes: 18 suites passaram, 184 testes passaram, 0 falharam
+Minimo global exigido: 40% -> ATENDIDO
 
+Tabela do Jest:
 ---------------------------------|---------|----------|---------|---------|-------------------
 File                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ---------------------------------|---------|----------|---------|---------|-------------------
