@@ -18,7 +18,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "swagger": "node src/swagger.js"
+    "swagger": "node src/swagger.js",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "repository": {
     "type": "git",
