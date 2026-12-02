@@ -7,6 +7,7 @@ const swaggerDocument = require('../swagger.json');
 const routes = require('./routes');
 const clienteRoutes = require('./interfaces/routes/clienteRoutes');
 const materialRoutes = require('./interfaces/routes/materialRoutes');
+const pedidoRoutes = require('./interfaces/routes/pedidoRoutes');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
 
@@ -23,6 +24,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use('/clientes', clienteRoutes);
 app.use('/materiais', materialRoutes);
+app.use('/pedidos', pedidoRoutes);
 app.use('/api', routes);
 
 app.use(notFound);

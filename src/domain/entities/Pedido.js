@@ -1,5 +1,19 @@
 const StatusPedido = require('./StatusPedido');
 const OrcamentoState = require('../states/OrcamentoState');
+const AprovadoState = require('../states/AprovadoState');
+const ImprimindoState = require('../states/ImprimindoState');
+const ConcluidoState = require('../states/ConcluidoState');
+const EntregueState = require('../states/EntregueState');
+const CanceladoState = require('../states/CanceladoState');
+
+const ESTADOS_POR_STATUS = {
+  [StatusPedido.ORCAMENTO]: OrcamentoState,
+  [StatusPedido.APROVADO]: AprovadoState,
+  [StatusPedido.IMPRIMINDO]: ImprimindoState,
+  [StatusPedido.CONCLUIDO]: ConcluidoState,
+  [StatusPedido.ENTREGUE]: EntregueState,
+  [StatusPedido.CANCELADO]: CanceladoState,
+};
 
 class Pedido {
   constructor({
@@ -53,6 +67,50 @@ class Pedido {
 
   podeSerExcluido() {
     return this.status === StatusPedido.ORCAMENTO;
+  }
+
+  toJSON() {
+    return {
+      id: this.id,
+      clienteId: this.clienteId,
+      materialId: this.materialId,
+      descricao: this.descricao,
+      pesoGramas: this.pesoGramas,
+      tempoHoras: this.tempoHoras,
+      status: this.status,
+      valorTotal: this.valorTotal,
+      criadoEm: this.criadoEm,
+    };
+  }
+
+  static reconstituir({
+    id,
+    clienteId,
+    materialId,
+    descricao,
+    pesoGramas,
+    tempoHoras,
+    status,
+    valorTotal,
+    criadoEm,
+  }) {
+    const StateClass = ESTADOS_POR_STATUS[status];
+    if (!StateClass) {
+      throw new Error(`Status de pedido inválido: ${status}`);
+    }
+
+    const pedido = new Pedido({
+      id,
+      clienteId,
+      materialId,
+      descricao,
+      pesoGramas,
+      tempoHoras,
+      valorTotal,
+      criadoEm,
+    });
+    pedido.definirEstado(new StateClass());
+    return pedido;
   }
 }
 
