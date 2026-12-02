@@ -1099,6 +1099,821 @@
           }
         }
       }
+    },
+    "/pedidos/": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Criar pedido",
+        "description": "Cria um novo pedido com status inicial ORCAMENTO. Verifica se Cliente e Material existem e calcula o valorTotal usando a estratégia de preço do tipo do cliente (PESSOA_FISICA ou EMPRESA com 15% de desconto).",
+        "responses": {
+          "201": {
+            "description": "Pedido criado com sucesso em ORCAMENTO.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "ORCAMENTO",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados de entrada inválidos (clienteId, materialId, descricao, pesoGramas ou tempoHoras).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroValidacao"
+                },
+                "example": {
+                  "erro": "Erro de validação dos dados de entrada.",
+                  "problemas": [
+                    {
+                      "campo": "pesoGramas",
+                      "mensagem": "O peso em gramas deve ser maior que zero."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cliente ou Material informado não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Cliente não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarPedido"
+              },
+              "example": {
+                "clienteId": 1,
+                "materialId": 1,
+                "descricao": "Suporte de headset",
+                "pesoGramas": 100,
+                "tempoHoras": 2
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Listar pedidos",
+        "description": "Retorna todos os pedidos cadastrados.",
+        "responses": {
+          "200": {
+            "description": "Lista de pedidos (vazia se não houver nenhum).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Pedido"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "clienteId": 1,
+                    "materialId": 1,
+                    "descricao": "Suporte de headset",
+                    "pesoGramas": 100,
+                    "tempoHoras": 2,
+                    "status": "ORCAMENTO",
+                    "valorTotal": 115,
+                    "criadoEm": "2026-12-02T03:39:53.447Z"
+                  }
+                ]
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Buscar pedido por ID",
+        "description": "Retorna um pedido pelo seu identificador.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "ORCAMENTO",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido (não numérico, decimal, zero ou negativo).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroValidacao"
+                },
+                "example": {
+                  "erro": "Erro de validação dos dados de entrada.",
+                  "problemas": [
+                    {
+                      "campo": "id",
+                      "mensagem": "O ID deve ser um número positivo."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Remover pedido",
+        "description": "Exclui um pedido. Regra de negócio: apenas pedidos com status ORCAMENTO podem ser excluídos.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido removido com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mensagem": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "mensagem": "Pedido removido com sucesso."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido ou tentativa de excluir pedido fora do status ORCAMENTO.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Apenas pedidos com status ORCAMENTO podem ser excluídos."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/aprovar": {
+      "patch": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Aprovar pedido",
+        "description": "Altera o status de ORCAMENTO para APROVADO e abate o pesoGramas do estoque do material associado.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido aprovado com sucesso e estoque abatido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "APROVADO",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido, estoque insuficiente do material para o pesoGramas do pedido ou transição de status inválida (pedido não está em ORCAMENTO).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Estoque insuficiente para essa quantidade."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido ou material associado não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/iniciar-impressao": {
+      "patch": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Iniciar impressão do pedido",
+        "description": "Altera o status de APROVADO para IMPRIMINDO.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Impressão iniciada com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "IMPRIMINDO",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido ou transição de status inválida (permitido apenas a partir de APROVADO).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Transição inválida: não é possível iniciar a impressão de um pedido com status ORCAMENTO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/concluir": {
+      "patch": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Concluir impressão do pedido",
+        "description": "Altera o status de IMPRIMINDO para CONCLUIDO.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido concluído com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "CONCLUIDO",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido ou transição de status inválida (permitido apenas a partir de IMPRIMINDO).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Transição inválida: não é possível concluir um pedido com status APROVADO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/entregar": {
+      "patch": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Entregar pedido",
+        "description": "Altera o status de CONCLUIDO para ENTREGUE (estado final).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido entregue com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "ENTREGUE",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido ou transição de status inválida (permitido apenas a partir de CONCLUIDO).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Transição inválida: não é possível entregar um pedido com status IMPRIMINDO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/cancelar": {
+      "patch": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Cancelar pedido",
+        "description": "Cancela o pedido (permitido em ORCAMENTO ou APROVADO), levando para CANCELADO (estado final). Se o pedido estava APROVADO, devolve o pesoGramas ao estoque do material.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "integer"
+                },
+                "minimum": {
+                  "type": "number",
+                  "example": 1
+                },
+                "example": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "description": "ID do pedido (inteiro positivo)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido cancelado com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pedido"
+                },
+                "example": {
+                  "id": 1,
+                  "clienteId": 1,
+                  "materialId": 1,
+                  "descricao": "Suporte de headset",
+                  "pesoGramas": 100,
+                  "tempoHoras": 2,
+                  "status": "CANCELADO",
+                  "valorTotal": 115,
+                  "criadoEm": "2026-12-02T03:39:53.447Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido ou transição de status inválida (não é possível cancelar pedidos em IMPRIMINDO, CONCLUIDO, ENTREGUE ou CANCELADO).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Transição inválida: não é possível cancelar um pedido com status ENTREGUE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Pedido não encontrado."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                },
+                "example": {
+                  "erro": "Erro interno do servidor"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1639,6 +2454,267 @@
                   "example": {
                     "type": "number",
                     "example": 250
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Pedido": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "object"
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "integer"
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "clienteId": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "integer"
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "materialId": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "integer"
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "descricao": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "string"
+                  },
+                  "example": {
+                    "type": "string",
+                    "example": "Suporte de headset"
+                  }
+                }
+              },
+              "pesoGramas": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "number"
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 100
+                  }
+                }
+              },
+              "tempoHoras": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "number"
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 2
+                  }
+                }
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "string"
+                  },
+                  "enum": {
+                    "type": "array",
+                    "example": [
+                      "ORCAMENTO",
+                      "APROVADO",
+                      "IMPRIMINDO",
+                      "CONCLUIDO",
+                      "ENTREGUE",
+                      "CANCELADO"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "example": {
+                    "type": "string",
+                    "example": "ORCAMENTO"
+                  }
+                }
+              },
+              "valorTotal": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "number"
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 115
+                  }
+                }
+              },
+              "criadoEm": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "example": "date-time"
+                  },
+                  "example": {
+                    "type": "string",
+                    "example": "2026-12-02T03:39:53.447Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CriarPedido": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "object"
+          },
+          "required": {
+            "type": "array",
+            "example": [
+              "clienteId",
+              "materialId",
+              "descricao",
+              "pesoGramas",
+              "tempoHoras"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "clienteId": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "integer"
+                  },
+                  "minimum": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "materialId": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "integer"
+                  },
+                  "minimum": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "descricao": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "string"
+                  },
+                  "minLength": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "example": {
+                    "type": "string",
+                    "example": "Suporte de headset"
+                  }
+                }
+              },
+              "pesoGramas": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "number"
+                  },
+                  "exclusiveMinimum": {
+                    "type": "number",
+                    "example": 0
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 100
+                  }
+                }
+              },
+              "tempoHoras": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "example": "number"
+                  },
+                  "exclusiveMinimum": {
+                    "type": "number",
+                    "example": 0
+                  },
+                  "example": {
+                    "type": "number",
+                    "example": 2
                   }
                 }
               }

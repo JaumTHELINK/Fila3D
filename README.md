@@ -2,13 +2,7 @@
 
 API REST para apoiar a gestão de uma pequena operação de impressão 3D. O
 projeto permite cadastrar clientes e materiais, controlar o estoque de
-filamentos e contém regras de domínio para cálculo de preço e fluxo de status
-de pedidos.
-
-> **Estado atual:** os endpoints HTTP e a persistência estão implementados para
-> Cliente e Material. Pedido possui entidade, estados e um caso de uso para
-> aprovação e cálculo de preço, mas ainda não possui rotas nem persistência
-> implementadas.
+filamentos e gerenciar pedidos com cálculo de preço e fluxo de status.
 
 ## Integrantes
 
@@ -47,21 +41,32 @@ de pedidos.
   quando não há saldo suficiente e a operação no banco verifica o saldo
   disponível ao efetuar o débito.
 
-### Pedido: regras de domínio disponíveis
+### Pedido
 
-- Os estados são `ORCAMENTO`, `APROVADO`, `IMPRIMINDO`, `CONCLUIDO`,
+- Todo pedido nasce com status `ORCAMENTO` e exige um Cliente e um Material
+  cadastrados (retorna `404` se algum deles não existir).
+- Na criação, o service calcula o `valorTotal` conforme o tipo do cliente,
+  usando o peso (`pesoGramas`), o tempo de impressão (`tempoHoras`) e o preço
+  por grama do material:
+  - **Pessoa física (`PESSOA_FISICA`):** `pesoGramas × precoPorGrama + tempoHoras × 50`.
+  - **Empresa (`EMPRESA`):** desconto de 15% sobre o valor base
+    (`((pesoGramas × precoPorGrama) + (tempoHoras × 50)) × 0.85`).
+- Os estados possíveis são `ORCAMENTO`, `APROVADO`, `IMPRIMINDO`, `CONCLUIDO`,
   `ENTREGUE` e `CANCELADO`.
 - Transições válidas: `ORCAMENTO` → `APROVADO` ou `CANCELADO`;
   `APROVADO` → `IMPRIMINDO` ou `CANCELADO`;
-  `IMPRIMINDO` → `CONCLUIDO`; `CONCLUIDO` → `ENTREGUE`.
-- `ENTREGUE` e `CANCELADO` são estados finais. A entidade indica que apenas
-  pedidos em `ORCAMENTO` podem ser excluídos.
-- Na aprovação, o service calcula o preço com base no peso, no tempo de
-  impressão e no preço do material por grama:
-  - Pessoa física: `pesoGramas × precoPorGrama + tempoHoras × 50`.
-  - Empresa: aplica desconto de 15% sobre esse valor.
-- **Limite atual:** não há endpoints nem repositório de Pedido. A aprovação
-  ainda não abate o estoque do material.
+  `IMPRIMINDO` → `CONCLUIDO`; `CONCLUIDO` → `ENTREGUE`. Qualquer outra
+  transição retorna erro `400`.
+- `ENTREGUE` e `CANCELADO` são estados finais e não aceitam novas transições.
+- **Controle de estoque na aprovação:** aprovar um pedido verifica se o
+  material tem estoque suficiente para `pesoGramas`; se não houver, retorna
+  erro `400` sem alterar o estoque nem o pedido. Se houver, abate o estoque do
+  material e muda o status para `APROVADO`.
+- **Devolução de estoque no cancelamento:** cancelar um pedido que estava
+  `APROVADO` devolve `pesoGramas` ao estoque do material. Cancelar um pedido
+  em `ORCAMENTO` não movimenta estoque.
+- **Exclusão:** apenas pedidos em `ORCAMENTO` podem ser excluídos; fora desse
+  status, retorna erro `400`.
 
 ## Executar localmente
 
@@ -122,6 +127,15 @@ As rotas abaixo também são acessíveis com o prefixo `/api` (por exemplo,
 | `DELETE` | `/materiais/:id`                | Remove um material                          |
 | `POST`   | `/materiais/:id/estoque/abater` | Abate gramas do estoque (`{"gramas": 250}`) |
 | `POST`   | `/materiais/:id/estoque/repor`  | Repõe gramas no estoque (`{"gramas": 250}`) |
+| `POST`   | `/pedidos`                      | Cria pedido em `ORCAMENTO` com preço calculado |
+| `GET`    | `/pedidos`                      | Lista pedidos                               |
+| `GET`    | `/pedidos/:id`                  | Busca pedido por ID                         |
+| `PATCH`  | `/pedidos/:id/aprovar`          | Aprova pedido e abate estoque do material   |
+| `PATCH`  | `/pedidos/:id/iniciar-impressao`| Move pedido de `APROVADO` para `IMPRIMINDO` |
+| `PATCH`  | `/pedidos/:id/concluir`         | Move pedido de `IMPRIMINDO` para `CONCLUIDO`|
+| `PATCH`  | `/pedidos/:id/entregar`         | Move pedido de `CONCLUIDO` para `ENTREGUE`  |
+| `PATCH`  | `/pedidos/:id/cancelar`         | Cancela pedido (devolve estoque se aprovado)|
+| `DELETE` | `/pedidos/:id`                  | Remove pedido (apenas em `ORCAMENTO`)       |
 
 O Swagger UI está disponível em `http://localhost:3000/api-docs`. Para
 regenerar o arquivo `swagger.json` depois de alterar as anotações das rotas:
@@ -196,22 +210,32 @@ docs/                          Justificativa de Singleton e GRASP
 
 ### Padrões GoF
 
-- **Singleton — `DatabaseConnection`:** centraliza a criação do `PrismaClient`
-  e garante uma instância compartilhada pela aplicação, evitando clientes e
-  pools duplicados.
-- **Strategy — cálculo de preço:** `PedidoService` escolhe uma estratégia
-  conforme o tipo de cliente. `PrecoPessoaFisicaStrategy` e
-  `PrecoEmpresaStrategy` encapsulam fórmulas diferentes, permitindo variar o
-  cálculo sem colocar as fórmulas na entidade Pedido.
-- **State — fluxo de Pedido:** cada estado define as transições permitidas.
-  `Pedido` delega as ações ao estado atual, evitando concentrar condicionais de
-  status na entidade.
+- **State — fluxo de status do Pedido** (`src/domain/entities/Pedido.js` e
+  `src/domain/states/PedidoState.js`, `OrcamentoState.js`, `AprovadoState.js`,
+  `ImprimindoState.js`, `ConcluidoState.js`, `EntregueState.js`,
+  `CanceladoState.js`): cada estado define apenas as transições permitidas.
+  `Pedido` delega as ações ao estado atual, eliminando condicionais de status.
+- **Strategy — cálculo de preço por tipo de cliente**
+  (`src/domain/services/CalculadoraDePreco.js`,
+  `src/domain/strategies/PrecoStrategy.js`, `PrecoPessoaFisicaStrategy.js`,
+  `PrecoEmpresaStrategy.js`): `PedidoService` seleciona a estratégia conforme
+  o tipo do cliente, variando a fórmula sem alterar a entidade `Pedido`.
+- **Singleton — `DatabaseConnection`**
+  (`src/infrastructure/database/DatabaseConnection.js` e `src/database/index.js`):
+  centraliza a criação do `PrismaClient` e garante uma única instância
+  compartilhada pela aplicação, evitando clientes e pools duplicados.
 
-### GRASP
+### Repository e GRASP
 
-- **Controller:** controllers de Cliente e Material recebem requisições HTTP,
-  delegam aos services e traduzem resultados em respostas; regras de negócio
-  ficam nos services e no domínio.
+- **Repository** (contratos em `src/domain/repositories/IClienteRepository.js`,
+  `IMaterialRepository.js` e `IPedidoRepository.js`; implementações Prisma em
+  `src/infrastructure/repositories/ClienteRepositoryPrisma.js`,
+  `MaterialRepositoryPrisma.js` e `PedidoRepositoryPrisma.js`): isola a
+  persistência e converte registros do banco em entidades de domínio.
+- **Controller:** controllers de Cliente, Material e Pedido
+  (`src/interfaces/controllers/`) recebem requisições HTTP, delegam aos
+  services e traduzem resultados em respostas; regras de negócio ficam nos
+  services e no domínio.
 - **Information Expert:** `Material` conhece seu saldo e valida as operações
   de estoque; os estados de Pedido conhecem as transições permitidas; cada
   estratégia conhece sua fórmula de preço.
