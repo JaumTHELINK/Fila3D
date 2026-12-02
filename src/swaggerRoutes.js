@@ -15,4 +15,8 @@ const materialRoutes = require('./interfaces/routes/materialRoutes');
 
 app.use('/materiais', materialRoutes);
 
+const pedidoRoutes = require('./interfaces/routes/pedidoRoutes');
+
+app.use('/pedidos', pedidoRoutes);
+
 module.exports = app;

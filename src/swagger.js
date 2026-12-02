@@ -129,6 +129,56 @@ const doc = {
           gramas: { type: 'number', exclusiveMinimum: 0, example: 250 },
         },
       },
+      Pedido: {
+        type: 'object',
+        properties: {
+          id: { type: 'integer', example: 1 },
+          clienteId: { type: 'integer', example: 1 },
+          materialId: { type: 'integer', example: 1 },
+          descricao: { type: 'string', example: 'Suporte de headset' },
+          pesoGramas: { type: 'number', example: 100 },
+          tempoHoras: { type: 'number', example: 2 },
+          status: {
+            type: 'string',
+            enum: [
+              'ORCAMENTO',
+              'APROVADO',
+              'IMPRIMINDO',
+              'CONCLUIDO',
+              'ENTREGUE',
+              'CANCELADO',
+            ],
+            example: 'ORCAMENTO',
+          },
+          valorTotal: { type: 'number', example: 115 },
+          criadoEm: {
+            type: 'string',
+            format: 'date-time',
+            example: '2026-12-02T03:39:53.447Z',
+          },
+        },
+      },
+      CriarPedido: {
+        type: 'object',
+        required: [
+          'clienteId',
+          'materialId',
+          'descricao',
+          'pesoGramas',
+          'tempoHoras',
+        ],
+        properties: {
+          clienteId: { type: 'integer', minimum: 1, example: 1 },
+          materialId: { type: 'integer', minimum: 1, example: 1 },
+          descricao: {
+            type: 'string',
+            minLength: 1,
+            example: 'Suporte de headset',
+          },
+          pesoGramas: { type: 'number', exclusiveMinimum: 0, example: 100 },
+          tempoHoras: { type: 'number', exclusiveMinimum: 0, example: 2 },
+        },
+      },
       Erro: {
         type: 'object',
         properties: {
