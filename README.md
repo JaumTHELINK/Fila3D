@@ -136,7 +136,7 @@ Com o arquivo `.env` configurado:
 
 ```bash
 npm test
-npm test -- --coverage
+npm run test:coverage
 npm run lint
 npm run format:check
 ```

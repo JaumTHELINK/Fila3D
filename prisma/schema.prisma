@@ -7,16 +7,33 @@ datasource db {
 }
 
 model Cliente {
-  id    Int    @id @default(autoincrement())
-  nome  String
-  email String @unique
-  tipo  String
+  id      Int      @id @default(autoincrement())
+  nome    String
+  email   String   @unique
+  tipo    String
+  pedidos Pedido[]
 }
 
 model Material {
-  id            Int     @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
   nome          String
   tipo          String
   precoPorGrama Float
   estoqueGramas Float
+  pedidos       Pedido[]
+}
+
+model Pedido {
+  id         Int      @id @default(autoincrement())
+  clienteId  Int
+  materialId Int
+  descricao  String
+  pesoGramas Float
+  tempoHoras Float
+  status     String   @default("ORCAMENTO")
+  valorTotal Float
+  criadoEm   DateTime @default(now())
+
+  cliente  Cliente  @relation(fields: [clienteId], references: [id])
+  material Material @relation(fields: [materialId], references: [id])
 }
