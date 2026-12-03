@@ -162,21 +162,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do cliente (inteiro positivo)."
           }
@@ -257,21 +245,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do cliente (inteiro positivo)."
           }
@@ -366,21 +342,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do cliente (inteiro positivo)."
           }
@@ -592,21 +556,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do material (inteiro positivo)."
           }
@@ -688,21 +640,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do material (inteiro positivo)."
           }
@@ -798,21 +738,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do material (inteiro positivo)."
           }
@@ -897,21 +825,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do material (inteiro positivo)."
           }
@@ -1002,21 +918,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do material (inteiro positivo)."
           }
@@ -1255,21 +1159,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }
@@ -1355,21 +1247,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }
@@ -1448,21 +1328,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }
@@ -1544,21 +1412,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }
@@ -1640,21 +1496,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }
@@ -1736,21 +1580,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }
@@ -1832,21 +1664,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "example": "integer"
-                },
-                "minimum": {
-                  "type": "number",
-                  "example": 1
-                },
-                "example": {
-                  "type": "number",
-                  "example": 1
-                }
-              }
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
             },
             "description": "ID do pedido (inteiro positivo)."
           }

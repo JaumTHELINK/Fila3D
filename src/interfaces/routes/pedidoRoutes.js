@@ -132,9 +132,10 @@ router.get(
     #swagger.description = 'Retorna um pedido pelo seu identificador.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Pedido encontrado.',
@@ -198,9 +199,10 @@ router.patch(
     #swagger.description = 'Altera o status de ORCAMENTO para APROVADO e abate o pesoGramas do estoque do material associado.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Pedido aprovado com sucesso e estoque abatido.',
@@ -261,9 +263,10 @@ router.patch(
     #swagger.description = 'Altera o status de APROVADO para IMPRIMINDO.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Impressão iniciada com sucesso.',
@@ -324,9 +327,10 @@ router.patch(
     #swagger.description = 'Altera o status de IMPRIMINDO para CONCLUIDO.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Pedido concluído com sucesso.',
@@ -387,9 +391,10 @@ router.patch(
     #swagger.description = 'Altera o status de CONCLUIDO para ENTREGUE (estado final).'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Pedido entregue com sucesso.',
@@ -450,9 +455,10 @@ router.patch(
     #swagger.description = 'Cancela o pedido (permitido em ORCAMENTO ou APROVADO), levando para CANCELADO (estado final). Se o pedido estava APROVADO, devolve o pesoGramas ao estoque do material.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Pedido cancelado com sucesso.',
@@ -513,9 +519,10 @@ router.delete(
     #swagger.description = 'Exclui um pedido. Regra de negócio: apenas pedidos com status ORCAMENTO podem ser excluídos.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do pedido (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Pedido removido com sucesso.',

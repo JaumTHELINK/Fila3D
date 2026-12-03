@@ -100,9 +100,10 @@ router.get(
     #swagger.description = 'Retorna um material pelo seu identificador.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do material (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Material encontrado.',
@@ -157,9 +158,10 @@ router.put(
     #swagger.description = 'Atualiza parcialmente nome, tipo ou preço por grama. Informe ao menos um campo. O estoque NÃO pode ser alterado aqui: use as operações de abater ou repor estoque.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do material (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.requestBody = {
       required: true,
@@ -223,9 +225,10 @@ router.post(
     #swagger.description = 'Retira gramas do estoque do material. Regra de negócio: a quantidade não pode ser maior que o estoque disponível.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do material (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.requestBody = {
       required: true,
@@ -286,9 +289,10 @@ router.post(
     #swagger.description = 'Soma gramas ao estoque do material.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do material (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.requestBody = {
       required: true,
@@ -351,9 +355,10 @@ router.delete(
     #swagger.description = 'Remove um material pelo seu identificador.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do material (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Material removido com sucesso.',

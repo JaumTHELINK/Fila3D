@@ -99,9 +99,10 @@ router.get(
     #swagger.description = 'Retorna um cliente pelo seu identificador.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do cliente (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Cliente encontrado.',
@@ -156,9 +157,10 @@ router.put(
     #swagger.description = 'Atualiza parcialmente um cliente. Informe ao menos um campo. O novo e-mail não pode pertencer a outro cliente.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do cliente (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.requestBody = {
       required: true,
@@ -221,9 +223,10 @@ router.delete(
     #swagger.description = 'Remove um cliente pelo seu identificador.'
     #swagger.parameters['id'] = {
       in: 'path',
+      name: 'id',
       required: true,
       description: 'ID do cliente (inteiro positivo).',
-      schema: { type: 'integer', minimum: 1, example: 1 }
+      '@schema': { type: 'integer', minimum: 1, example: 1 }
     }
     #swagger.responses[200] = {
       description: 'Cliente removido com sucesso.',
