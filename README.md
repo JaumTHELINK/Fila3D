@@ -162,10 +162,27 @@ depender do banco de dados.
 
 ### TDD
 
-O desenvolvimento orientado a testes (TDD) é aplicado escrevendo testes para
-os comportamentos e regras antes ou junto da implementação, executando-os para
-identificar falhas e refatorando com a suíte verde. Há testes para validação de
-entidades e schemas, regras dos services, cálculo de preço, transições de estado,
+A funcionalidade de **cálculo de preço da `CalculadoraDePreco` com as
+estratégias `PrecoPessoaFisicaStrategy` e `PrecoEmpresaStrategy`** foi
+desenvolvida seguindo o ciclo TDD, com testes em
+[`tests/CalculadoraDePreco.test.js`](tests/CalculadoraDePreco.test.js):
+
+1. **RED:** escrita dos testes unitários antes da implementação, incluindo o
+   cenário de desconto de 15% para cliente `EMPRESA` (`pesoGramas=100`,
+   `tempoHoras=2`, `precoPorGrama=0.15` → `97.75` contra `115` de
+   `PESSOA_FISICA`) e a exigência de strategy no construtor, executando o Jest
+   para confirmar as falhas.
+2. **GREEN:** implementação mínima da lógica de cálculo para fazer toda a
+   suíte de [`tests/CalculadoraDePreco.test.js`](tests/CalculadoraDePreco.test.js)
+   passar.
+3. **REFACTOR:** extração das fórmulas para o padrão GoF **Strategy**
+   (`src/domain/strategies/PrecoStrategy.js`, `PrecoPessoaFisicaStrategy.js` e
+   `PrecoEmpresaStrategy.js`) com delegação pela `CalculadoraDePreco`
+   (`src/domain/services/CalculadoraDePreco.js`), mantendo os testes verdes sem
+   alterá-los.
+
+Além disso, há testes unitários e de integração para validação de entidades e
+schemas, regras dos services, fluxo de status do Pedido (`tests/Pedido.test.js`),
 repositórios, middleware e rotas.
 
 ## Arquitetura e estrutura de pastas
@@ -177,24 +194,25 @@ tratam a camada HTTP.
 
 ```text
 prisma/
-  migrations/                 Migrations SQLite
-  schema.prisma               Modelos persistidos (Cliente e Material)
+  migrations/                 Migrations SQLite (init e add_pedido)
+  schema.prisma               Modelos persistidos (Cliente, Material e Pedido)
 src/
   application/useCases/       Regras de aplicação: Cliente, Material e Pedido
+  database/                   Reexporta o PrismaClient do Singleton
   domain/
-    entities/                 Cliente, Material e Pedido e seus enums
-    repositories/             Contratos dos repositórios
-    services/                 Calculadora de preço
-    states/                   Estados e transições de Pedido
-    strategies/               Estratégias de preço por tipo de cliente
+    entities/                 Cliente, Material, Pedido e seus enums
+    repositories/             Contratos (ICliente, IMaterial, IPedido)
+    services/                 CalculadoraDePreco
+    states/                   Estados e transições de Pedido (State)
+    strategies/               Estratégias de preço por tipo de cliente (Strategy)
   infrastructure/
-    database/                 Conexão SQLite/Prisma (Singleton)
-    repositories/             Acesso Prisma para Cliente e Material
+    database/                 DatabaseConnection SQLite/Prisma (Singleton)
+    repositories/             Acesso Prisma para Cliente, Material e Pedido
   interfaces/
-    controllers/              Controllers HTTP de Cliente e Material
+    controllers/              Controllers HTTP de Cliente, Material e Pedido
     middlewares/              Validação de requisições com Zod
-    routes/                   Rotas HTTP de Cliente e Material
-    validators/               Schemas de entrada
+    routes/                   Rotas HTTP de Cliente, Material e Pedido
+    validators/               Schemas Zod de Cliente, Material e Pedido
   middlewares/                Tratamento global de erros e 404
   routes/                     Registro central das rotas
   utils/                      Erros de aplicação
@@ -202,8 +220,9 @@ src/
   container.js                Instancia e conecta dependências
   server.js                   Inicialização do servidor e conexão ao banco
   swagger.js                  Geração do swagger.json
+  swaggerRoutes.js            Entrada de rotas para o swagger-autogen
 tests/                        Testes Jest e Supertest
-docs/                          Justificativa de Singleton e GRASP
+docs/                         Diagramas UML (docs/uml/), cobertura.txt e justificativa Singleton/GRASP
 ```
 
 ## Padrões GoF e princípios GRASP
